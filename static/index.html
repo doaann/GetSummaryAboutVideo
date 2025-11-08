@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Video Özetleme</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 YouTube Video Özetleme</h1>
+            <p class="subtitle">Video linkini gir,özetini al</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="videoUrl" 
+                        placeholder="YouTube video linkini buraya yapıştır..."
+                        autocomplete="off"
+                    >
+                    <button id="getSummaryBtn" class="primary-btn">
+                        <span class="btn-text">Özetle</span>
+                        <span class="btn-loader" style="display: none;">
+                            <svg class="spinner" viewBox="0 0 50 50">
+                                <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+                <p class="help-text">Örnek: https://www.youtube.com/watch?v=VIDEO_ID</p>
+            </div>
+
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+            
+            <div id="videoInfoSection" class="video-info" style="display: none;">
+                <img id="videoThumbnail" class="video-thumbnail" src="" alt="Video thumbnail">
+                <div class="video-details">
+                    <h3 id="videoTitle" class="video-title"></h3>
+                    <p id="videoChannel" class="video-channel"></p>
+                    <p id="loadingStatus" class="loading-status">Transkript alınıyor ve özet oluşturuluyor...</p>
+                </div>
+            </div>
+            
+            <div id="summarySection" class="summary-section" style="display: none;">
+                <div class="summary-header">
+                    <h2>📝 Video Özeti</h2>
+                    <button id="copyBtn" class="icon-btn" title="Özeti Kopyala">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="summaryContent" class="summary-content"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Tek tık ile dakikalarınız elinizde.</p>
+        </footer>
+    </div>
+
+    <script src="static/script.js"></script>
+</body>
+</html>
+
